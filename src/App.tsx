@@ -37,7 +37,7 @@ export default function App() {
       const response = await fetch('https://portfolio-paystack-api.onrender.com/pay', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, amount: 50000 * 100, reference: 'deposit_' + Date.now() }),
+        body: JSON.stringify({ email: email, amount: 10000 * 100, reference: 'deposit_' + Date.now() }),
       });
       const result = await response.json();
       if (result.status === true && result.data?.authorization_url) {
@@ -54,7 +54,7 @@ export default function App() {
       const response = await fetch('https://portfolio-paystack-api.onrender.com/pay/flutterwave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, amount: 10, name: name, phone: phone, reference: 'FLW_deposit_' + Date.now() }),
+        body: JSON.stringify({ email: email, amount: 150, name: name, phone: phone, reference: 'FLW_deposit_' + Date.now() }),
       });
       const result = await response.json();
       if (result.status === 'success' && result.data?.link) {
@@ -75,23 +75,29 @@ export default function App() {
     photo: 'https://files.catbox.moe/b84keh.jpg',
     about: 'Fullstack Developer with 6+ years building responsive web apps with React, JavaScript, Typescript, Node.js, Python, Php, Java Spring Boot. I build scalable products that solve real problems for businesses in Nigeria and globally.',
     skills: [
-      { name: 'React.js', level: 90, category: 'Frontend' }, { name: 'Javascript', level: 85, category: 'Frontend' },
-      { name: 'TypeScript', level: 80, category: 'Frontend' }, { name: 'Node.js', level: 85, category: 'Backend' },
-      { name: 'Express.js', level: 80, category: 'Backend' }, { name: 'Python', level: 75, category: 'Backend' },
+      { name: 'React.js', level: 80, category: 'Frontend' }, { name: 'Javascript', level: 85, category: 'Frontend' },
+      { name: 'TypeScript', level: 80, category: 'Frontend' }, { name: 'Node.js', level: 90, category: 'Backend' },
+      { name: 'Express.js', level: 80, category: 'Backend' }, { name: 'Python', level: 85, category: 'Backend' },
       { name: 'Php', level: 75, category: 'Backend' }, { name: 'Java Spring Boot', level: 69, category: 'Backend' },
       { name: 'PostgreSQL', level: 80, category: 'Database' }, { name: 'MongoDB', level: 85, category: 'Database' },
       { name: 'Docker', level: 75, category: 'DevOps' }, { name: 'Git', level: 92, category: 'DevOps' },
     ],
     projects: [
-      { name: 'Python Expense Tracker', tech: 'Python, CLI', category: 'Backend', desc: 'CLI expense tracker built with Python after Codeliber course. Tracks income/expenses, calculates N9300 balance with history log. Live on GitHub.', link: 'https://github.com/successbrownson222-cloud/expense-tracker', featured: true },
-      { name: 'Spring Boot Banking API', tech: 'Java, Spring Boot, PostgreSQL', category: 'Backend', desc: 'Secure REST APIs for mobile banking app with JWT auth and transaction logs.', link: '#', featured: true },
-      { name: 'Portfolio Dashboard', tech: 'React.js, Python, FastAPI', category: 'Fullstack', desc: 'Admin dashboard to manage content and view analytics with charts.', link: '#', featured: false },
-      { name: 'Lagos Weather App - Fullstack', tech: 'Python, FastAPI, JavaScript', category: 'Fullstack', desc: 'Fullstack weather app with CLI, FastAPI backend & clean frontend. Built without API keys using wttr.in. Live repo with 4 files', link: 'https://github.com/successbrownson222-cloud/lagos-weather-app', featured: true },
-    ],
+  // 1. HOSPITAL - ENTERPRISE
+  { name: 'Enterprise Hospital OS', tech: 'React, Node.js, 3 Backends', category: 'Fullstack', desc: 'Enterprise hospital management system with patients, doctors, appointments, billing & lab. Fully functional - Live now.', link: 'https://enterprise-hospital-os-ne52.vercel.app/', featured: true },
+  // 2. E-COMMERCE - FULLY FUNCTIONAL
+  { name: 'Success Fits Shop - E-Commerce', tech: 'React, Node.js, Paystack', category: 'Fullstack', desc: 'Fully functional e-commerce store with cart, checkout, Paystack payment, admin dashboard & order tracking. Live now.', link: 'https://success-fits-shop.vercel.app/', featured: true },
+  // 3. WEATHER APP - FULLY FUNCTIONAL
+  { name: 'Lagos Weather App - Fullstack', tech: 'Python, FastAPI, JavaScript', category: 'Fullstack', desc: 'Fullstack weather app with CLI, FastAPI backend & clean frontend. Built without API keys using wttr.in. Live now.', link: 'https://lagos-weather-app.vercel.app/', featured: true },
+  // YOUR OLD PROJECTS - KEEP THEM BELOW
+  { name: 'Python Expense Tracker', tech: 'Python, CLI', category: 'Backend', desc: 'CLI expense tracker built with Python after Codeliber course. Tracks income/expenses, calculates N9300 balance with history log. Live on GitHub.', link: 'https://github.com/successbrownson222-cloud/expense-tracker', featured: false },
+  { name: 'Spring Boot Banking API', tech: 'Java, Spring Boot, PostgreSQL', category: 'Backend', desc: 'Secure REST APIs for mobile banking app with JWT auth and transaction logs.', link: '#', featured: false },
+  { name: 'Portfolio Dashboard', tech: 'React.js, Python, FastAPI', category: 'Fullstack', desc: 'Admin dashboard to manage content and view analytics with charts.', link: '#', featured: false },
+],
     pricing: [
-      { name: 'Starter Website', price: '₦250,000 / $150', features: ['5 Pages Responsive', 'Contact Form + WhatsApp', 'Basic SEO Setup', '1 Month Support', 'Delivery: 7 Days'], popular: false },
-      { name: 'Business Website', price: '₦550,000 / $350', features: ['10 Pages Responsive', 'Blog + CMS', 'Paystack + Flutterwave Integration', 'Admin Dashboard', 'Advanced SEO + 3 Months Support'], popular: true },
-      { name: 'E-commerce + Web App', price: '₦1,200,000 / $750', features: ['Unlimited Products', 'Payment + Inventory', 'Admin + Analytics', 'Custom Features', '6 Months Support'], popular: false },
+      { name: 'Starter Website', price: '₦450,000 / $350', features: ['5 Pages Responsive', 'Contact Form + WhatsApp', 'Basic SEO Setup', '1 Month Support', 'Delivery: 7 Days'], popular: false },
+      { name: 'Business Website', price: '₦650,000 / $550', features: ['10 Pages Responsive', 'Blog + CMS', 'Paystack + Flutterwave Integration', 'Admin Dashboard', 'Advanced SEO + 3 Months Support'], popular: true },
+      { name: 'E-commerce + Web App', price: '₦2,000,000 / $1,500', features: ['Unlimited Products', 'Payment + Inventory', 'Admin + Analytics', 'Custom Features', '6 Months Support'], popular: false },
     ],
     testimonials: [
       { name: "UNN Final Year Project", review: "Delivered a full-stack student portal with authentication. Project scored 92% and was used as a reference.", role: "Academic Project", rating: 5 },
