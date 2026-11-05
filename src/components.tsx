@@ -5,7 +5,7 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { id: "about", icon: "👨‍💻", title: "About", shortDesc: "Who I am & what I do", longDesc: "Fullstack Developer with 6+ years building responsive web apps. I build scalable products that solve real problems.", buttonText: "View About Me" },
   { id: "skills", icon: "⚡", title: "Skills", shortDesc: "My tech stack & expertise", longDesc: "React, JavaScript, TypeScript, Node.js, Python, Php, Java Spring Boot, PostgreSQL, MongoDB, Docker & Git.", buttonText: "Explore Skills" },
-  { id: "projects", icon: "🚀", title: "Projects", shortDesc: "Featured & real products", longDesc: "Python Expense Tracker, Spring Boot Banking API, Portfolio Dashboard & Lagos Weather App. Live on GitHub.", buttonText: "View Projects" },
+  { id: "projects", icon: "🚀", title: "Projects", shortDesc: "Featured & real products", longDesc: "3 Live Projects: Enterprise Hospital OS, Success Fits Shop E-Commerce & Lagos Weather App. Click to open live demos.", buttonText: "View Projects" },
   { id: "pricing", icon: "💰", title: "Pricing", shortDesc: "Transparent packages", longDesc: "Starter ₦250k, Business ₦550k, E-commerce ₦1.2M. 50% deposit to start. No hidden charges.", buttonText: "See Pricing" },
   { id: "testimonials", icon: "⭐", title: "Testimonials", shortDesc: "What people say", longDesc: "UNN Final Year Project scored 92%, Local Business Website, and this Portfolio indexed on Google in 24 hours.", buttonText: "Read Reviews" },
   { id: "cases", icon: "📚", title: "Cases", shortDesc: "Case studies & results", longDesc: "Aba Fashion Brand: ₦1.2M in 30 days. Corporate Redesign: 300% increase in leads.", buttonText: "View Cases" },
@@ -13,6 +13,25 @@ const NAV_ITEMS = [
   { id: "blog", icon: "📝", title: "Blog", shortDesc: "Tutorials & insights", longDesc: "Debugging a Vercel Build Failure - How a single typo caused a failed deployment.", buttonText: "Read Blog" },
   { id: "contact", icon: "📩", title: "Contact", shortDesc: "Let's build together", longDesc: "Pay 50% deposit to get started. Paystack NGN or Flutterwave USD. Reply within 2 hours.", buttonText: "Contact Me" },
 ];
+
+// --- NAV CARD - SEPARATE COMPONENT SO HOOKS WORK ---
+function NavCard({ item, activeTab, setActiveTab, c, theme }: any) {
+  const [open, setOpen] = useState(false);
+  const isActive = activeTab === item.id;
+  return (
+    <div onClick={() => { setOpen(!open); setActiveTab(item.id); }} style={{ border: `1px solid ${isActive ? c.accent : c.border}`, backgroundColor: c.card, borderRadius: '16px', padding: '14px', cursor: 'pointer', transition: 'all 0.3s', transform: open ? 'translateY(-2px)' : 'none', boxShadow: open ? `0 0 20px ${c.accent}33` : 'none' }}>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: c.bg, border: `1px solid ${c.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>{item.icon}</div>
+        <div style={{ flex: 1 }}><div style={{ color: c.text, fontWeight: 'bold', fontSize: '15px', textTransform: 'capitalize' }}>{item.title}</div><div style={{ color: c.subtext, fontSize: '12px' }}>{item.shortDesc}</div></div>
+        <span style={{ color: isActive ? c.accent : c.subtext, fontSize: '11px', transform: open ? 'rotate(180deg)' : 'none', transition: '0.3s' }}>▼</span>
+      </div>
+      <div style={{ maxHeight: open ? '300px' : '0', opacity: open ? 1 : 0, overflow: 'hidden', transition: 'all 0.35s ease' }}>
+        <p style={{ margin: '14px 0 0', paddingTop: '14px', borderTop: `1px solid ${c.border}`, color: c.subtext, fontSize: '13px', lineHeight: '1.6' }}>{item.longDesc}</p>
+        <div style={{ width: '100%', marginTop: '12px', padding: '11px', backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', borderRadius: '12px', fontWeight: 'bold', textAlign: 'center' }}>{item.buttonText} →</div>
+      </div>
+    </div>
+  );
+}
 
 export function AppUI(props: any) {
   const { data, colors, theme, setTheme, activeTab, setActiveTab, filter, setFilter, sent, setSent, animateSkills, clientEmail, setClientEmail, clientName, setClientName, clientPhone, setClientPhone, loadingPayment, paymentType, setPaymentType, payWithPaystack, payWithFlutterwave } = props;
@@ -48,32 +67,26 @@ export function AppUI(props: any) {
 
         {/* NEW PROFESSIONAL CONTAINER NAV - INSTEAD OF STACKED BUTTONS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px', marginBottom: '40px' }}>
-          {NAV_ITEMS.map((item) => {
-            const NavCard = () => {
-              const [open, setOpen] = useState(false);
-              const isActive = activeTab === item.id;
-              return (
-                <div onClick={() => { setOpen(!open); setActiveTab(item.id); }} style={{ border: `1px solid ${isActive ? c.accent : c.border}`, backgroundColor: c.card, borderRadius: '16px', padding: '14px', cursor: 'pointer', transition: 'all 0.3s', transform: open ? 'translateY(-2px)' : 'none', boxShadow: open ? `0 0 20px ${c.accent}33` : 'none' }}>
-                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                    <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: c.bg, border: `1px solid ${c.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>{item.icon}</div>
-                    <div style={{ flex: 1 }}><div style={{ color: c.text, fontWeight: 'bold', fontSize: '15px', textTransform: 'capitalize' }}>{item.title}</div><div style={{ color: c.subtext, fontSize: '12px' }}>{item.shortDesc}</div></div>
-                    <span style={{ color: isActive ? c.accent : c.subtext, fontSize: '11px', transform: open ? 'rotate(180deg)' : 'none', transition: '0.3s' }}>▼</span>
-                  </div>
-                  <div style={{ maxHeight: open ? '300px' : '0', opacity: open ? 1 : 0, overflow: 'hidden', transition: 'all 0.35s ease' }}>
-                    <p style={{ margin: '14px 0 0', paddingTop: '14px', borderTop: `1px solid ${c.border}`, color: c.subtext, fontSize: '13px', lineHeight: '1.6' }}>{item.longDesc}</p>
-                    <div style={{ width: '100%', marginTop: '12px', padding: '11px', backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', borderRadius: '12px', fontWeight: 'bold', textAlign: 'center' }}>{item.buttonText} →</div>
-                  </div>
-                </div>
-              );
-            };
-            return <NavCard key={item.id} />;
-          })}
+          {NAV_ITEMS.map((item) => (
+            <NavCard key={item.id} item={item} activeTab={activeTab} setActiveTab={setActiveTab} c={c} theme={theme} />
+          ))}
         </div>
 
         <main style={{ minHeight: '400px' }}>
           {activeTab === 'about' && <section><h2 style={{ color: c.accent, fontSize: '28px' }}>About Me</h2><p style={{ color: c.subtext, lineHeight: '1.8' }}>{data.about}</p></section>}
           {activeTab === 'skills' && <section><h2 style={{ color: c.accent, fontSize: '28px' }}>My Skills</h2>{['Frontend', 'Backend', 'Database', 'DevOps'].map((cat: any) => (<div key={cat} style={{ marginTop: '24px' }}><h3>{cat}</h3>{data.skills.filter((s: any) => s.category === cat).map((skill: any) => (<div key={skill.name} style={{ marginTop: '12px' }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{skill.name}</span><span>{skill.level}%</span></div><div style={{ backgroundColor: c.border, borderRadius: '10px', height: '8px', overflow: 'hidden' }}><div style={{ width: `${animateSkills ? skill.level : 0}%`, backgroundColor: c.accent, height: '8px', borderRadius: '10px', transition: 'width 1.4s' }}></div></div></div>))}</div>))}</section>}
-          {activeTab === 'projects' && <section><h2 style={{ color: c.accent, fontSize: '28px' }}>Projects</h2><div style={{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>{categories.map((cat: any) => (<button key={cat} onClick={() => setFilter(cat)} style={{ padding: '6px 14px', backgroundColor: filter === cat ? c.accent : c.card, color: filter === cat ? theme === 'dark' ? 'black' : 'white' : c.text, border: `1px solid ${c.border}`, borderRadius: '6px', cursor: 'pointer' }}>{cat}</button>))}</div>{filteredProjects.map((project: any) => (<div key={project.name} style={{ marginTop: '20px', padding: '20px', border: `1px solid ${c.border}`, borderRadius: '12px', backgroundColor: c.card }}>{project.featured && (<span style={{ backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', padding: '4px 10px', borderRadius: '4px', fontSize: '12px' }}>Featured</span>)}<h3 style={{ fontWeight: 'bold', fontSize: '20px', marginTop: '8px' }}>{project.name}</h3><p style={{ fontSize: '14px', color: c.accent }}>{project.tech}</p><p style={{ color: c.subtext }}>{project.desc}</p><a href={project.link} target="_blank" style={{ color: c.accent, display: 'inline-block', marginTop: '10px' }}>View Project →</a></div>))}</section>}
+
+          {/* ===== PROJECTS - NOW FULLY LINKED ===== */}
+          {activeTab === 'projects' && <section><h2 style={{ color: c.accent, fontSize: '28px' }}>Projects</h2><div style={{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>{categories.map((cat: any) => (<button key={cat} onClick={() => setFilter(cat)} style={{ padding: '6px 14px', backgroundColor: filter === cat ? c.accent : c.card, color: filter === cat ? theme === 'dark' ? 'black' : 'white' : c.text, border: `1px solid ${c.border}`, borderRadius: '6px', cursor: 'pointer' }}>{cat}</button>))}</div>{filteredProjects.map((project: any) => (
+            <a key={project.name} href={project.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block', marginTop: '20px', padding: '20px', border: `1px solid ${c.border}`, borderRadius: '12px', backgroundColor: c.card }}>
+              {project.featured && (<span style={{ backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', padding: '4px 10px', borderRadius: '4px', fontSize: '12px' }}>Featured • Live</span>)}
+              <h3 style={{ fontWeight: 'bold', fontSize: '20px', marginTop: '8px', color: c.text }}>{project.name}</h3>
+              <p style={{ fontSize: '14px', color: c.accent }}>{project.tech}</p>
+              <p style={{ color: c.subtext }}>{project.desc}</p>
+              <div style={{ color: c.accent, display: 'inline-block', marginTop: '10px', fontWeight: 'bold' }}>View Live Project →</div>
+            </a>
+          ))}</section>}
+
           {activeTab === 'pricing' && <section><h2 style={{ color: c.accent, fontSize: '28px', textAlign: 'center' }}>My Pricing</h2><div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>{data.pricing.map((plan: any) => (<div key={plan.name} style={{ padding: '24px', border: `2px solid ${plan.popular ? c.accent : c.border}`, borderRadius: '16px', backgroundColor: c.card, position: 'relative' }}>{plan.popular && <span style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>MOST POPULAR</span>}<h3 style={{ fontSize: '22px', fontWeight: 'bold', textAlign: 'center' }}>{plan.name}</h3><div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', fontSize: '36px', fontWeight: 'bold', color: c.accent, textAlign: 'center', margin: '16px 0' }}><span>{plan.price.split(' / ')[0]}</span><span style={{ fontSize: '24px', opacity: 0.8 }}>/ {plan.price.split(' / ')[1]}</span></div><ul style={{ listStyle: 'none', padding: 0, margin: '20px 0' }}>{plan.features.map((f: any) => <li key={f} style={{ padding: '8px 0', color: c.subtext }}>✓ {f}</li>)}</ul><button onClick={() => setActiveTab('contact')} style={{ width: '100%', padding: '14px', backgroundColor: c.accent, color: theme === 'dark' ? 'black' : 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>Get Started</button></div>))}</div></section>}
           {activeTab === 'testimonials' && <section><h2 style={{ color: c.accent, fontSize: '28px', textAlign: 'center' }}>What People Say</h2><div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', marginTop: '24px' }}>{data.testimonials.map((t: any) => (<div key={t.name} style={{ padding: '20px', backgroundColor: c.card, borderRadius: '12px', border: `1px solid ${c.border}` }}><StarRating rating={t.rating} /><p style={{ fontStyle: 'italic', color: c.subtext, margin: '12px 0' }}>"{t.review}"</p><h4 style={{ fontWeight: 'bold' }}>{t.name}</h4><p style={{ fontSize: '14px', color: c.subtext }}>{t.role}</p></div>))}</div></section>}
           {activeTab === 'cases' && <section><h2 style={{ color: c.accent, fontSize: '28px', textAlign: 'center' }}>Case Studies</h2><div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '24px' }}>{data.caseStudies.map((cs: any) => (<div key={cs.title} style={{ padding: '20px', backgroundColor: c.card, borderRadius: '12px', border: `1px solid ${c.border}` }}><h3 style={{ fontWeight: 'bold', fontSize: '20px' }}>{cs.title}</h3><div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginTop: '12px' }}><div><p style={{ color: '#ef4444', fontWeight: 'bold' }}>Problem</p><p style={{ color: c.subtext }}>{cs.problem}</p></div><div><p style={{ color: '#3b82f6', fontWeight: 'bold' }}>Solution</p><p style={{ color: c.subtext }}>{cs.solution}</p></div><div><p style={{ color: '#22c55e', fontWeight: 'bold' }}>Result</p><p style={{ color: c.subtext }}>{cs.result}</p></div></div></div>))}</div></section>}
