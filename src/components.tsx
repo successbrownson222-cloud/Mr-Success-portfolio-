@@ -3,7 +3,7 @@ import { useState } from "react";
 
 // --- NAV DATA WITH UNIQUE DESCRIPTIONS ---
 const NAV_ITEMS = [
-  { id: "about", icon: "👨‍💻", title: "About", shortDesc: "Who I am & what I do", longDesc: "Fullstack Developer with 6+ years building responsive web apps. I build scalable products that solve real problems.", buttonText: "View About Me" },
+  { id: "about", icon: "👨‍💻", title: "About", shortDesc: "Who I am & what I do", longDesc: "Fullstack Developer with 3+ years building responsive web apps. I build scalable products that solve real problems.", buttonText: "View About Me" },
   { id: "skills", icon: "⚡", title: "Skills", shortDesc: "My tech stack & expertise", longDesc: "React, JavaScript, TypeScript, Node.js, Python, Php, Java Spring Boot, PostgreSQL, MongoDB, Docker & Git.", buttonText: "Explore Skills" },
   { id: "projects", icon: "🚀", title: "Projects", shortDesc: "Featured & real products", longDesc: "3 Live Projects: Enterprise Hospital OS, Success Fits Shop E-Commerce & Lagos Weather App. Click to open live demos.", buttonText: "View Projects" },
   { id: "pricing", icon: "💰", title: "Pricing", shortDesc: "Transparent packages", longDesc: "Starter ₦250k, Business ₦550k, E-commerce ₦1.2M. 50% deposit to start. No hidden charges.", buttonText: "See Pricing" },
